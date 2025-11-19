@@ -1,0 +1,22 @@
+{
+  "name": "@poembook/renderer-core",
+  "version": "0.1.0",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@poembook/core": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^27",
+    "@vitest/coverage-v8": "2.1.9",
+    "jsdom": "^27.2.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.4.5",
+    "vitest": "^2.0.0"
+  }
+}

@@ -1,0 +1,24 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RendererController — Full Test Suite > should produce stable physics update payloads (snapshot) 1`] = `
+[
+  {
+    "angle": 0,
+    "curvature": 0,
+    "stiffness": 0.85,
+    "velocity": 0,
+  },
+  {
+    "angle": 0,
+    "curvature": 0,
+    "stiffness": 0.85,
+    "velocity": 0,
+  },
+  {
+    "angle": 0,
+    "curvature": 0,
+    "stiffness": 0.85,
+    "velocity": 0,
+  },
+]
+`;

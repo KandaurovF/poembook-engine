@@ -1,0 +1,4 @@
+- Overview
+- Layers: Presentation (React), Engine (Unity Scene / WebGL), Assets & Content (JSON, images, audio)
+- Communication: Events (postMessage), Asset hosting (CDN), Format (.pbx / JSON)
+- Performance & Mobile: URP, texture compression, LOD, ambient audio strategies

@@ -1,0 +1,26 @@
+{
+  "name": "@poembook/renderer-react",
+  "version": "0.1.0",
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "dependencies": {
+    "@poembook/core": "0.1.0",
+    "@poembook/renderer-core": "0.1.0",
+    "react-unity-webgl": "^10.1.6"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "module": "dist/index.mjs",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsup"
+  },
+  "devDependencies": {
+    "@types/react": "18",
+    "@types/react-dom": "18",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

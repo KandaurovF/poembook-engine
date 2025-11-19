@@ -1,0 +1,19 @@
+{
+  "name": "@poembook/renderer-canvas",
+  "version": "0.0.1",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "module": "dist/index.mjs",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@poembook/core": "workspace:*",
+    "@poembook/renderer-core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.1",
+    "typescript": "^5.0.0"
+  }
+}
