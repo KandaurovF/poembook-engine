@@ -1,6 +1,4 @@
-// @poembook/renderer-canvas/RendererAdapter.ts
-import { CanvasRenderer } from "./CanvasRenderer";
-import { CanvasScene } from "./CanvasScene";
+import { CanvasRenderer, CanvasScene } from "../core";
 import { CanvasPageMesh } from "./CanvasPageMesh";
 import { eventBus } from "@poembook/renderer-core";
 import type { PageData } from "@poembook/core";

@@ -38,6 +38,15 @@ describe("BookEngine", () => {
     expect(lastReadyPage?.content).toBe("Page One");
   });
 
+  it("эмитит событие page:register при регистрации страниц", () => {
+    const spy = vi.fn();
+    eventBus.on("page:register", spy);
+
+    engine.registerPages(samplePages, 3);
+
+    expect(spy).toHaveBeenCalledWith(samplePages);
+  });
+
   it("переходит на следующую страницу при page:next", () => {
     eventBus.emit("page:next");
     expect(lastReadyPage?.content).toBe("Page Two");
@@ -96,60 +105,3 @@ describe("BookEngine", () => {
     expect(spy).not.toHaveBeenCalled();
   });
 });
-
-// import { describe, it, expect, beforeEach, vi } from "vitest";
-// import { BookEngine } from "../src/BookEngine";
-// import { eventBus } from "../src/events/EventBus";
-// import type { PageData } from "../src/types";
-
-// const samplePages: PageData[] = [
-//   { id: "1", content: "Page One", pageNumber: 0 },
-//   { id: "2", content: "Page Two", pageNumber: 1 },
-//   { id: "3", content: "Page Three", pageNumber: 2 },
-// ];
-
-// describe("BookEngine", () => {
-//   let engine: BookEngine;
-
-//   beforeEach(() => {
-//     vi.restoreAllMocks();
-//     eventBus.removeAllListeners();
-//     engine = new BookEngine();
-//   });
-
-//   it("обновляет состояние при событии page:ready", () => {
-//     engine.registerPages(samplePages, 3);
-//     const state = engine.getState();
-//     expect(state.currentPage).toBe(0);
-//     expect(state.totalPages).toBe(3);
-//   });
-
-//   it("emit'ит событие 'page:ready' и вызывает state:update", () => {
-//     //  let readyPage: PageData | null = null;
-//     let readyPage: PageData = { id: "", content: "", pageNumber: 0 };
-
-//     eventBus.on("page:ready", (page) => {
-//       readyPage = page;
-//     });
-
-//     engine.registerPages(samplePages, 3);
-//     expect(readyPage?.content).toBe("Page One");
-
-//     eventBus.emit("page:next");
-//     expect(readyPage?.content).toBe("Page Two");
-//   });
-
-//   it("логирует ошибки при событии page:error", () => {
-//     const spy = vi.fn();
-//     eventBus.on("log", spy);
-
-//     eventBus.emit("page:error", { message: "Test error" });
-
-//     expect(spy).toHaveBeenCalledWith(
-//       expect.objectContaining({
-//         level: "error",
-//         message: expect.stringContaining("Page error"),
-//       })
-//     );
-//   });
-// });

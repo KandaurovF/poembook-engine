@@ -21,6 +21,7 @@ export type AppEvents = {
 
   // --- Страницы ---
   "page:ready": PageData;
+  "page:register": PageData[];
   "page:change": { page: number };
   "page:flip": { page: number; direction: "next" | "prev" };
   "page:boundary": { direction: "start" | "end" };
