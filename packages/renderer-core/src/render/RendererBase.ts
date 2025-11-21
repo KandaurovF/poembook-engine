@@ -5,16 +5,16 @@ import { SceneDefinition } from "../scene/SceneDefinition";
  *
  * Определяет минимальный набор методов, чтобы рендерер мог
  * инициализироваться, отрисовывать сцену и освобождать ресурсы.
- *
- * Для Canvas init получает HTMLCanvasElement,
- * для Unity/3D init может принимать GameObject.
  */
 export interface RendererBase {
   /**
    * Инициализация рендерера.
-   * @param target HTMLCanvasElement или аналогичный объект для рендеринга
+   * @param target
+   * В Canvas — HTMLCanvasElement,
+   * В Unity — GameObject,
+   * В WebGL — WebGL context, и т.д.
    */
-  init(target: HTMLCanvasElement | any): void;
+  init(target: any): void;
 
   /**
    * Отрисовка сцены.
